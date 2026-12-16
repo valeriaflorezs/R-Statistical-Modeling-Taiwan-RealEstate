@@ -1,32 +1,36 @@
-# 📈 R Statistical Modeling: Selección de Modelos para Precios Inmobiliarios
+# R Statistical Modeling: Model Selection for Real Estate Prices
 
-Este proyecto es un análisis de **Regresión Lineal Múltiple (RLM)** utilizando el dataset de precios de bienes raíces de Taiwán.
+**English** · [Español](README.es.md)
 
-El análisis completo está documentado en formato reproducible con **RMarkdown** (TallerFinal_ME_VFS.Rmd) y se encuentra disponible en formato HTML.
+**Multiple linear regression** analysis of the Taiwan real estate price dataset, focused on variable selection. The full analysis is a reproducible R Markdown report, also rendered to HTML.
 
----
+## Methods
 
-## ✨ Metodología de Selección de Modelos
+| Method | Criterion | Implementation |
+|---|---|---|
+| Stepwise search | Akaike information criterion (AIC) | `stepAIC()`, forward and backward |
+| All possible regressions | Adjusted R² and Mallows' Cp | `olsrr` |
+| Nested model comparison | ANOVA p-value | Checks whether a reduced model is significantly worse than the full model, to justify dropping variables such as `latitude` |
 
-El valor técnico de este proyecto se centra en la aplicación rigurosa de los siguientes métodos de selección de variables:
+Also covered: dummy variables for categorical predictors, and residual diagnostics (multicollinearity, normality and homoscedasticity).
 
-| Método de Selección | Criterio de Decisión | Algoritmo Implementado |
-| :--- | :--- | :--- |
-| **Búsqueda Automática** | **Criterio de Información de Akaike (AIC)** | Utilización de la función `stepAIC()` (selección *Forward* y *Backward*) para identificar modelos con el mejor equilibrio entre bondad de ajuste y complejidad. |
-| **Todas las Regresiones** | $R^2$ Ajustado y Criterio de Mallows ($C_p$) | Utilización de la librería `olsrr` para examinar todas las combinaciones posibles de variables. |
-| **Comparación ANOVA** | P-valor | Utilización de la prueba ANOVA para determinar si el modelo reducido es significativamente inferior al modelo completo, validando así la remoción de variables (ej., 'latitude'). |
+## Tech stack
 
-## ⚙️ Habilidades Demostradas
+R · R Markdown · tidyverse · MASS (`stepAIC`) · olsrr · fst
 
-* **Lenguaje:** **R** (Dominio en scripting y análisis).
-* **Herramientas:** `RMarkdown` (Reportes reproducibles), `tidyverse` (Manipulación de datos), `fst` (Manejo de datasets eficientes).
-* **Modelado:** Regresión Lineal Múltiple (RLM).
-* **Ingeniería de Características:** Creación y manejo de **Variables Dummy** a partir de variables categóricas.
-* **Diagnóstico:** Evaluación de la multicolinealidad, normalidad y homocedasticidad de los residuos.
+## Getting started
 
-## 📁 Archivos Clave
+Open `TallerFinal_ME_VFS.html` in a browser to read the report, or open `TallerFinal_ME_VFS.Rmd` in RStudio to re-run it.
 
-* **`TallerFinal_ME_VFS.Rmd`**: El código fuente reproducible que contiene todos los modelos, análisis y visualizaciones.
-* **`Paso_a_Paso_Taiwan.R`**: Script de R con el proceso detallado de remoción manual de variables (validación con ANOVA).
-* **`taiwan_real_estate.fst`**: El dataset de Taiwán (formato FST).
-* **`TallerFinal_ME_VFS.html`**: El informe final renderizado (salida del RMarkdown).
+## Project structure
+
+```
+TallerFinal_ME_VFS.Rmd    # full reproducible analysis
+TallerFinal_ME_VFS.html   # rendered report
+Paso_a_Paso_Taiwan.R      # step-by-step manual variable removal with ANOVA
+taiwan_real_estate.fst    # dataset
+```
+
+## Author
+
+**Valeria Florez Sarmiento** · [GitHub](https://github.com/valeriaflorezs)
